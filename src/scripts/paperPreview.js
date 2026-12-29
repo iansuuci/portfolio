@@ -5,9 +5,22 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url
 ).toString();
 
+// Parcel only bundles files it can see referenced statically, so each PDF needs
+// its own literal `new URL(...)` here. Keys match `data-paper` in index.html.
+const paperUrls = {
+  "eval-awareness": new URL(
+    "../assets/papers/eval-awareness.pdf",
+    import.meta.url
+  ).toString(),
+  "broken-chains": new URL(
+    "../assets/papers/broken-chains.pdf",
+    import.meta.url
+  ).toString(),
+};
+
 async function renderThumbnail(canvas) {
-  const url = canvas.dataset.pdf;
-  if (!url) return;
+  const url = paperUrls[canvas.dataset.paper];
+  if (!url) throw new Error("No PDF registered for this paper");
 
   const pdf = await pdfjsLib.getDocument({
     url,
@@ -30,7 +43,7 @@ export default function initPaperPreviews() {
   document.querySelectorAll(".paper-wrapper__canvas").forEach((canvas) => {
     renderThumbnail(canvas).catch((error) => {
       console.error(
-        `Failed to render PDF preview for ${canvas.dataset.pdf}`,
+        `Failed to render PDF preview for ${canvas.dataset.paper}`,
         error
       );
       const fallback = document.createElement("p");
