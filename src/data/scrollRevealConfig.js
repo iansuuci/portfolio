@@ -65,20 +65,6 @@ export const targetElements = [
     },
   },
   {
-    element: ".beyond-wrapper__intro",
-    animation: {
-      delay: 500,
-      origin: "bottom",
-    },
-  },
-  {
-    element: ".beyond-wrapper__item",
-    animation: {
-      delay: 500,
-      origin: window.innerWidth > 768 ? "left" : "bottom",
-    },
-  },
-  {
     element: ".contact-wrapper",
     animation: {
       delay: 800,

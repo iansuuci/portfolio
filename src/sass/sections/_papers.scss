@@ -4,15 +4,17 @@
   transition: background-color 0.3s ease, color 0.3s ease;
 
   .paper-wrapper {
+    margin-bottom: 15rem;
+
+    @include respond(phone) {
+      margin-bottom: 0rem;
+    }
+
     .row {
       margin-bottom: 8rem;
 
       @include respond(phone) {
         margin-bottom: 4rem;
-      }
-
-      &:last-child {
-        margin-bottom: 0;
       }
     }
 
